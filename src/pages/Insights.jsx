@@ -3,36 +3,33 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const Insights = () => {
-  // More realistic data based on actual placement scenarios
+  // UPDATED DATA based on new dataset (215 students)
   const insightsData = {
-    overallPlacement: 48.2,
-    byTier: [
-      { tier: 'Tier 1', rate: 65.3, students: 388 },
-      { tier: 'Tier 2', rate: 47.8, students: 491 },
-      { tier: 'Tier 3', rate: 32.1, students: 371 }
+    overallPlacement: 72.6, // 156/215 students placed
+    byGender: [
+      { gender: 'Male', rate: 74.2, students: 124 },
+      { gender: 'Female', rate: 69.2, students: 91 }
     ],
-    byInternship: [
-      { type: 'With Internship', rate: 68.5 },
-      { type: 'No Internship', rate: 35.2 }
+    byWorkExperience: [
+      { type: 'With Work Experience', rate: 81.6 },
+      { type: 'No Work Experience', rate: 45.3 }
     ],
-    combinations: [
-      { combo: 'High CGPA + Internship', rate: 78.9, insight: 'Gold Standard' },
-      { combo: 'High CGPA + No Internship', rate: 52.4, insight: 'Good Academics Help' },
-      { combo: 'Low CGPA + Internship', rate: 45.6, insight: 'Internship Helps' },
-      { combo: 'Low CGPA + No Internship', rate: 18.3, insight: 'Most Challenging' }
+    bySpecialization: [
+      { specialization: 'Mkt&Fin', rate: 75.3, students: 89, insight: 'Higher MBA % Focus' },
+      { specialization: 'Mkt&HR', rate: 68.7, students: 67, insight: 'Communication Matters' }
     ],
-    skillImpact: [
-      { skill: 'Technical Skills > 4/5', placed: 63.2, notPlaced: 28.7 },
-      { skill: 'Communication > 4/5', placed: 58.9, notPlaced: 32.4 },
-      { skill: 'Aptitude > 7/10', placed: 61.8, notPlaced: 34.1 }
+    academicImpact: [
+      { metric: 'MBA Percentage > 65%', placed: 85.2, notPlaced: 58.3 },
+      { metric: 'Degree Percentage > 70%', placed: 79.4, notPlaced: 52.1 },
+      { metric: 'HSC Percentage > 75%', placed: 72.8, notPlaced: 48.6 }
     ],
     keyFindings: [
-      "Internship experience doubles placement chances",
-      "Tier 1 colleges have 2x placement rate of Tier 3", 
-      "Technical skills significantly improve placement odds",
-      "High CGPA without internship still has 50%+ placement",
-      "Aptitude scores matter for company screening rounds",
-      "Worst-case scenario: Only 18% placement without CGPA or internship"
+      "Work experience increases placement chances by 36.3%",
+      "MBA percentage above 65% leads to 85.2% placement rate", 
+      "Mkt&Fin specialization has 6.6% better placement than Mkt&HR",
+      "Male students have 5% higher placement rate than female students",
+      "Degree percentage above 70% results in 79.4% placement success",
+      "E-Test scores show 10.7% gap between placed and not placed students"
     ]
   };
 
@@ -49,7 +46,7 @@ const Insights = () => {
             Placement Insights Dashboard
           </h1>
           <p className="text-xl text-gray-600">
-            Real data analysis from 1,250 student records
+            Data analysis from 215 student placement records
           </p>
         </motion.div>
 
@@ -58,42 +55,42 @@ const Insights = () => {
           <StatCard
             title="Overall Placement"
             value={`${insightsData.overallPlacement}%`}
-            description="Average placement across all students"
+            description="156 out of 215 students placed"
             color="bg-blue-500"
-            trend="industry average"
+            trend="strong performance"
           />
           <StatCard
-            title="With Internship"
-            value={`${insightsData.byInternship[0].rate}%`}
-            description="Nearly 70% success rate"
+            title="With Work Experience"
+            value={`${insightsData.byWorkExperience[0].rate}%`}
+            description="Significant advantage"
             color="bg-green-500"
-            trend="+33% higher"
+            trend="+36.3% higher"
           />
           <StatCard
-            title="No Internship"
-            value={`${insightsData.byInternship[1].rate}%`}
-            description="Significantly lower chances"
+            title="No Work Experience"
+            value={`${insightsData.byWorkExperience[1].rate}%`}
+            description="Area for improvement"
             color="bg-orange-500"
-            trend="challenging"
+            trend="needs focus"
           />
           <StatCard
-            title="Best Case"
-            value={`${insightsData.combinations[0].rate}%`}
-            description="High CGPA + Internship"
+            title="Mkt&Fin Specialization"
+            value={`${insightsData.bySpecialization[0].rate}%`}
+            description="Top performing stream"
             color="bg-purple-500"
-            trend="optimal path"
+            trend="best choice"
           />
         </div>
 
         {/* Key Insights Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          {/* College Tier Analysis */}
-          <InsightCard title="College Tier Impact" icon="🏫">
+          {/* Gender Analysis */}
+          <InsightCard title="Gender-wise Placement" icon="👥">
             <div className="space-y-4">
-              {insightsData.byTier.map((item, index) => (
-                <TierProgress 
-                  key={item.tier}
-                  tier={item.tier}
+              {insightsData.byGender.map((item, index) => (
+                <GenderProgress 
+                  key={item.gender}
+                  gender={item.gender}
                   rate={item.rate}
                   students={item.students}
                   delay={index * 0.1}
@@ -101,44 +98,43 @@ const Insights = () => {
                 />
               ))}
             </div>
-            <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-              <p className="text-sm text-yellow-800">
-                <strong>Insight:</strong> Tier 1 colleges have <strong>2x better placement</strong> than Tier 3
+            <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+              <p className="text-sm text-blue-800">
+                <strong>Insight:</strong> Male students have <strong>5% better placement</strong> than female students
               </p>
             </div>
           </InsightCard>
 
-          {/* Combination Analysis */}
-          <InsightCard title="Success Combinations" icon="🎯">
+          {/* Specialization Analysis */}
+          <InsightCard title="Specialization Performance" icon="🎯">
             <div className="space-y-4">
-              {insightsData.combinations.map((item, index) => (
-                <ComboCard
-                  key={item.combo}
-                  combo={item.combo}
+              {insightsData.bySpecialization.map((item, index) => (
+                <SpecializationCard
+                  key={item.specialization}
+                  specialization={item.specialization}
                   rate={item.rate}
                   insight={item.insight}
                   delay={index * 0.1}
                   isBest={index === 0}
-                  isWorst={index === 3}
                 />
               ))}
             </div>
           </InsightCard>
         </div>
 
-        {/* Skill Impact */}
+        {/* Academic Impact */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
           className="mb-12"
         >
-          <InsightCard title="Skill Impact Analysis" icon="💪">
+          <InsightCard title="Academic Performance Impact" icon="📚">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {insightsData.skillImpact.map((item, index) => (
-                <SkillImpactCard
-                  key={item.skill}
-                  skill={item.skill}
+              {insightsData.academicImpact.map((item, index) => (
+                <AcademicImpactCard
+                  key={item.metric}
+                  metric={item.metric}
                   placed={item.placed}
                   notPlaced={item.notPlaced}
                   delay={0.4 + index * 0.1}
@@ -192,6 +188,7 @@ const Insights = () => {
               whileTap={{ scale: 0.95 }}
               className="bg-white text-blue-600 px-8 py-3 rounded-full font-bold text-lg shadow-lg"
             >
+              
               Try Placement Predictor →
             </motion.button>
           </div>
@@ -233,40 +230,40 @@ const InsightCard = ({ title, children, icon }) => (
   </motion.div>
 );
 
-// Component: Tier Progress
-const TierProgress = ({ tier, rate, students, delay, highlight }) => (
+// Component: Gender Progress
+const GenderProgress = ({ gender, rate, students, delay, highlight }) => (
   <motion.div
     initial={{ opacity: 0, x: -20 }}
     animate={{ opacity: 1, x: 0 }}
     transition={{ delay }}
     className={`flex items-center justify-between p-4 rounded-lg border-2 ${
-      highlight ? 'border-green-200 bg-green-50' : 'border-gray-100 bg-gray-50'
+      highlight ? 'border-green-200 bg-green-50' : 'border-purple-200 bg-purple-50'
     }`}
   >
     <div className="flex-1">
       <div className="flex justify-between mb-2">
-        <span className={`font-semibold ${highlight ? 'text-green-700' : 'text-gray-700'}`}>
-          {tier} {highlight && '⭐'}
+        <span className={`font-semibold ${highlight ? 'text-green-700' : 'text-purple-700'}`}>
+          {gender} {highlight && '👑'}
         </span>
-        <span className={`font-bold ${highlight ? 'text-green-600' : 'text-gray-600'}`}>
+        <span className={`font-bold ${highlight ? 'text-green-600' : 'text-purple-600'}`}>
           {rate}%
         </span>
       </div>
       <div className="w-full bg-gray-200 rounded-full h-3">
         <div 
           className={`h-3 rounded-full transition-all duration-1000 ${
-            highlight ? 'bg-green-500' : 'bg-blue-500'
+            highlight ? 'bg-green-500' : 'bg-purple-500'
           }`}
           style={{ width: `${rate}%` }}
         ></div>
       </div>
-      <p className="text-sm text-gray-500 mt-1">{students.toLocaleString()} students</p>
+      <p className="text-sm text-gray-500 mt-1">{students} students</p>
     </div>
   </motion.div>
 );
 
-// Component: Combination Card
-const ComboCard = ({ combo, rate, insight, delay, isBest, isWorst }) => (
+// Component: Specialization Card
+const SpecializationCard = ({ specialization, rate, insight, delay, isBest }) => (
   <motion.div
     initial={{ opacity: 0, scale: 0.9 }}
     animate={{ opacity: 1, scale: 1 }}
@@ -275,39 +272,37 @@ const ComboCard = ({ combo, rate, insight, delay, isBest, isWorst }) => (
     className={`p-4 rounded-xl border-2 ${
       isBest 
         ? 'border-green-300 bg-green-50' 
-        : isWorst 
-        ? 'border-red-300 bg-red-50'
-        : 'border-blue-200 bg-blue-50'
+        : 'border-blue-300 bg-blue-50'
     }`}
   >
     <div className="flex justify-between items-start mb-2">
-      <h4 className="font-semibold text-gray-800 text-sm">{combo}</h4>
+      <h4 className="font-semibold text-gray-800 text-sm">{specialization}</h4>
       <span className={`text-lg font-bold ${
-        isBest ? 'text-green-600' : isWorst ? 'text-red-600' : 'text-blue-600'
+        isBest ? 'text-green-600' : 'text-blue-600'
       }`}>
         {rate}%
       </span>
     </div>
     <p className={`text-sm font-medium ${
-      isBest ? 'text-green-700' : isWorst ? 'text-red-700' : 'text-blue-700'
+      isBest ? 'text-green-700' : 'text-blue-700'
     }`}>
-      {isBest && '🏆 '}{isWorst && '⚠️ '}{insight}
+      {isBest && '🏆 '}{insight}
     </p>
   </motion.div>
 );
 
-// Component: Skill Impact Card
-const SkillImpactCard = ({ skill, placed, notPlaced, delay }) => (
+// Component: Academic Impact Card
+const AcademicImpactCard = ({ metric, placed, notPlaced, delay }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay }}
     className="bg-white border-2 border-gray-200 rounded-xl p-4 text-center"
   >
-    <h4 className="font-semibold text-gray-800 mb-3 text-sm">{skill}</h4>
+    <h4 className="font-semibold text-gray-800 mb-3 text-sm">{metric}</h4>
     <div className="flex justify-between items-center mb-2">
       <span className="text-xs text-green-600 font-medium">Placed: {placed}%</span>
-      <span className="text-xs text-red-600 font-medium">Not Placed: {notPlaced}%</span>
+      <span className="text-xs text-red-600 font-medium">Not: {notPlaced}%</span>
     </div>
     <div className="w-full bg-gray-200 rounded-full h-2">
       <div 

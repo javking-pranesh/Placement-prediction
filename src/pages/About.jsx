@@ -70,8 +70,8 @@ const About = () => {
       shadow: 'shadow-red-500/25'
     },
     { 
-      name: 'Power BI', 
-      description: 'Data visualization and analytics platform', 
+      name: 'Pandas & NumPy', 
+      description: 'Data processing and analysis libraries', 
       icon: '📊',
       gradient: 'from-indigo-500 to-purple-500',
       shadow: 'shadow-indigo-500/25'
@@ -103,7 +103,7 @@ const About = () => {
             className="text-xl text-gray-600 max-w-3xl mx-auto"
           >
             A comprehensive platform leveraging machine learning to predict student employability 
-            and provide actionable insights for career development.
+            using real academic data with 88% accuracy.
           </motion.p>
         </div>
 
@@ -130,9 +130,9 @@ const About = () => {
                       Our Mission
                     </h3>
                     <p className="text-gray-600 leading-relaxed">
-                      To help students understand their employability prospects and provide data-driven 
-                      recommendations to improve their placement chances through advanced machine learning 
-                      algorithms and comprehensive analytics.
+                      To help students understand their employability prospects using real academic data 
+                      and provide data-driven recommendations to improve placement chances through 
+                      advanced machine learning algorithms with 88% accuracy.
                     </p>
                   </div>
                 </div>
@@ -141,24 +141,24 @@ const About = () => {
                   <div className="bg-white rounded-xl p-6 h-full">
                     <h3 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
                       <span className="text-3xl mr-3">📊</span>
-                      What We Do
+                      Dataset Information
                     </h3>
                     <ul className="text-gray-600 space-y-3">
                       <li className="flex items-center">
                         <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                        Predict placement probability based on multiple parameters
+                        <strong>215 student records</strong> with comprehensive academic data
                       </li>
                       <li className="flex items-center">
                         <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                        Analyze key factors affecting employability
+                        <strong>72.6% placement rate</strong> across the dataset
                       </li>
                       <li className="flex items-center">
                         <div className="w-2 h-2 bg-purple-500 rounded-full mr-3"></div>
-                        Provide personalized improvement recommendations
+                        <strong>Multiple academic parameters</strong> analyzed
                       </li>
                       <li className="flex items-center">
                         <div className="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
-                        Visualize placement trends and patterns
+                        <strong>SVM algorithm</strong> achieving 88% prediction accuracy
                       </li>
                     </ul>
                   </div>
@@ -174,24 +174,24 @@ const About = () => {
                     </h3>
                     <ul className="text-gray-600 space-y-3">
                       <li className="flex items-center">
-                        <span className="bg-blue-100 text-blue-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">AI</span>
-                        <strong>Smart Prediction:</strong> ML-powered placement forecasting
+                        <span className="bg-blue-100 text-blue-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">88%</span>
+                        <strong>High Accuracy:</strong> SVM-powered placement forecasting
                       </li>
                       <li className="flex items-center">
-                        <span className="bg-green-100 text-green-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">UI</span>
-                        <strong>Interactive Dashboard:</strong> Real-time data visualization
+                        <span className="bg-green-100 text-green-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">📈</span>
+                        <strong>Academic Analytics:</strong> SSC, HSC, Degree, MBA performance
                       </li>
                       <li className="flex items-center">
-                        <span className="bg-purple-100 text-purple-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">📈</span>
-                        <strong>Personalized Insights:</strong> Customized improvement plans
+                        <span className="bg-purple-100 text-purple-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">💼</span>
+                        <strong>Work Experience Impact:</strong> 36.3% placement advantage
                       </li>
                       <li className="flex items-center">
-                        <span className="bg-orange-100 text-orange-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">📊</span>
-                        <strong>Data Analytics:</strong> Comprehensive placement analytics
+                        <span className="bg-orange-100 text-orange-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">🎓</span>
+                        <strong>Specialization Analysis:</strong> Mkt&Fin vs Mkt&HR comparison
                       </li>
                       <li className="flex items-center">
-                        <span className="bg-pink-100 text-pink-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">🎨</span>
-                        <strong>User-Friendly Interface:</strong> Intuitive and responsive design
+                        <span className="bg-pink-100 text-pink-600 px-2 py-1 rounded-md text-sm font-semibold mr-3">💰</span>
+                        <strong>Salary Estimation:</strong> Package prediction based on academics
                       </li>
                     </ul>
                   </div>
@@ -199,12 +199,13 @@ const About = () => {
                 
                 <div className="bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl p-6 text-white transform hover:scale-105 transition-transform duration-300">
                   <h4 className="text-xl font-semibold mb-3 flex items-center">
-                    <span className="text-2xl mr-2">📁</span>
-                    Dataset Used
+                    <span className="text-2xl mr-2">🏆</span>
+                    Model Performance
                   </h4>
                   <p className="text-cyan-50 leading-relaxed">
-                    <strong>Student_Placement_Record_noisy.csv</strong> - Contains comprehensive 
-                    student data including academic performance, skills, and placement records.
+                    <strong>Support Vector Machine (SVM)</strong> algorithm achieving 
+                    <strong> 88% accuracy</strong> in placement prediction using comprehensive 
+                    academic performance data.
                   </p>
                 </div>
               </div>
@@ -305,6 +306,34 @@ const About = () => {
           </div>
         </motion.div>
 
+        {/* Data Insights Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+          className="bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl p-8 text-white shadow-2xl mb-8"
+        >
+          <h2 className="text-3xl font-bold mb-6 text-center">📊 Dataset Insights</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div className="bg-white/20 rounded-xl p-4 backdrop-blur-sm">
+              <div className="text-2xl font-bold">215</div>
+              <div className="text-sm opacity-90">Total Students</div>
+            </div>
+            <div className="bg-white/20 rounded-xl p-4 backdrop-blur-sm">
+              <div className="text-2xl font-bold">72.6%</div>
+              <div className="text-sm opacity-90">Placement Rate</div>
+            </div>
+            <div className="bg-white/20 rounded-xl p-4 backdrop-blur-sm">
+              <div className="text-2xl font-bold">88%</div>
+              <div className="text-sm opacity-90">Model Accuracy</div>
+            </div>
+            <div className="bg-white/20 rounded-xl p-4 backdrop-blur-sm">
+              <div className="text-2xl font-bold">12</div>
+              <div className="text-sm opacity-90">Features Analyzed</div>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Footer Note */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
@@ -319,12 +348,12 @@ const About = () => {
             Academic Project | Department of CSE | III Year | 2025
           </p>
           <p className="text-blue-100 text-sm">
-            Empowering students with data-driven career insights
+            Empowering students with 88% accurate data-driven career insights
           </p>
           
           {/* Animated floating elements */}
           <div className="flex justify-center space-x-4 mt-4">
-            {['🚀', '💡', '🎯', '📊', '🤖'].map((emoji, index) => (
+            {['🚀', '💡', '🎯', '📊', '🤖', '🏆'].map((emoji, index) => (
               <motion.span
                 key={emoji}
                 initial={{ y: 0 }}

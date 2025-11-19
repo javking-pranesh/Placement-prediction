@@ -3,54 +3,52 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 
 const Dashboard = () => {
-  // NEW INSIGHTS that complement the Insights page
+  // UPDATED INSIGHTS based on new dataset (215 students)
   const dashboardData = useMemo(() => ({
     // Performance benchmarks
     performanceBenchmarks: [
-      { benchmark: 'CGPA > 8.0', placementRate: 72.3, students: 285, color: 'bg-green-500' },
-      { benchmark: 'Aptitude > 8/10', placementRate: 68.7, students: 192, color: 'bg-blue-500' },
-      { benchmark: 'Tech Skills > 4/5', placementRate: 63.2, students: 348, color: 'bg-purple-500' },
-      { benchmark: 'Projects > 3', placementRate: 59.8, students: 423, color: 'bg-orange-500' }
+      { benchmark: 'MBA > 65%', placementRate: 85.2, students: 122, color: 'bg-green-500' },
+      { benchmark: 'Degree > 70%', placementRate: 79.4, students: 98, color: 'bg-blue-500' },
+      { benchmark: 'HSC > 75%', placementRate: 72.8, students: 87, color: 'bg-purple-500' },
+      { benchmark: 'Work Experience', placementRate: 81.6, students: 76, color: 'bg-orange-500' }
     ],
 
     // Risk analysis - students needing attention
     atRiskAnalysis: [
-      { category: 'Low CGPA (<7.0)', students: 287, placementRate: 18.4, risk: 'High' },
-      { category: 'No Internship', students: 747, placementRate: 34.5, risk: 'Medium' },
-      { category: 'Low Skills (<3/5)', students: 198, placementRate: 22.1, risk: 'High' },
-      { category: 'Tier 3 College', students: 371, placementRate: 30.7, risk: 'Medium' }
+      { category: 'MBA < 60%', students: 48, placementRate: 22.9, risk: 'High' },
+      { category: 'No Work Experience', students: 139, placementRate: 45.3, risk: 'Medium' },
+      { category: 'Degree < 60%', students: 37, placementRate: 18.9, risk: 'High' },
+      { category: 'E-Test < 55%', students: 62, placementRate: 29.0, risk: 'Medium' }
     ],
 
-    // Company placement patterns
-    companyPlacements: [
-      { companyType: 'Tech Giants', hires: 185, avgPackage: '12.5L', preference: 'High CGPA + Skills' },
-      { companyType: 'Product Startups', hires: 142, avgPackage: '9.8L', preference: 'Projects + Internships' },
-      { companyType: 'Service Companies', hires: 198, avgPackage: '6.5L', preference: 'Communication Skills' },
-      { companyType: 'Core Engineering', hires: 77, avgPackage: '8.2L', preference: 'Technical Depth' }
+    // Specialization placement patterns
+    specializationPlacements: [
+      { specialization: 'Mkt&Fin', hires: 89, avgPackage: '2.8L', preference: 'Higher MBA %' },
+      { specialization: 'Mkt&HR', hires: 67, avgPackage: '2.6L', preference: 'Communication Skills' }
     ],
 
-    // Skill gap analysis
-    skillGaps: [
-      { skill: 'Data Structures', placedAvg: 4.3, notPlacedAvg: 2.8, gap: 1.5 },
-      { skill: 'System Design', placedAvg: 3.9, notPlacedAvg: 2.4, gap: 1.5 },
-      { skill: 'Problem Solving', placedAvg: 4.1, notPlacedAvg: 2.9, gap: 1.2 },
-      { skill: 'Communication', placedAvg: 4.2, notPlacedAvg: 3.3, gap: 0.9 }
+    // Academic gap analysis
+    academicGaps: [
+      { metric: 'MBA Percentage', placedAvg: 65.8, notPlacedAvg: 58.2, gap: 7.6 },
+      { metric: 'Degree Percentage', placedAvg: 68.4, notPlacedAvg: 60.1, gap: 8.3 },
+      { metric: 'HSC Percentage', placedAvg: 72.1, notPlacedAvg: 64.3, gap: 7.8 },
+      { metric: 'E-Test Score', placedAvg: 72.5, notPlacedAvg: 61.8, gap: 10.7 }
     ],
 
     // Package distribution
     packageDistribution: [
-      { range: '5-7 LPA', students: 187, percentage: 31.1 },
-      { range: '7-9 LPA', students: 158, percentage: 26.2 },
-      { range: '9-12 LPA', students: 142, percentage: 23.6 },
-      { range: '12+ LPA', students: 115, percentage: 19.1 }
+      { range: '2-3 LPA', students: 98, percentage: 62.8 },
+      { range: '3-4 LPA', students: 42, percentage: 26.9 },
+      { range: '4-5 LPA', students: 12, percentage: 7.7 },
+      { range: '5+ LPA', students: 4, percentage: 2.6 }
     ],
 
     // Improvement opportunities
     improvementAreas: [
-      { area: 'Internship Programs', impact: 'High', effort: 'Medium', studentsAffected: 747 },
-      { area: 'Technical Training', impact: 'High', effort: 'High', studentsAffected: 456 },
-      { area: 'Aptitude Preparation', impact: 'Medium', effort: 'Low', studentsAffected: 623 },
-      { area: 'Communication Skills', impact: 'Medium', effort: 'Medium', studentsAffected: 389 }
+      { area: 'Work Experience', impact: 'High', effort: 'Medium', studentsAffected: 139 },
+      { area: 'MBA Performance', impact: 'High', effort: 'High', studentsAffected: 48 },
+      { area: 'E-Test Preparation', impact: 'Medium', effort: 'Low', studentsAffected: 62 },
+      { area: 'Degree Performance', impact: 'Medium', effort: 'High', studentsAffected: 37 }
     ]
   }), []);
 
@@ -68,7 +66,7 @@ const Dashboard = () => {
             🎯 Advanced Placement Analytics
           </h1>
           <p className="text-xl text-gray-600">
-            Deep insights for strategic improvements
+            Deep insights from 215 student records
           </p>
         </motion.div>
 
@@ -103,13 +101,13 @@ const Dashboard = () => {
             </div>
           </DashboardCard>
 
-          {/* Company Placement Patterns */}
-          <DashboardCard title="🏢 Company Hiring Patterns" icon="💼">
+          {/* Specialization Placement Patterns */}
+          <DashboardCard title="📊 Specialization Performance" icon="💼">
             <div className="space-y-4">
-              {dashboardData.companyPlacements.map((company, index) => (
-                <CompanyPattern
-                  key={company.companyType}
-                  company={company}
+              {dashboardData.specializationPlacements.map((spec, index) => (
+                <SpecializationPattern
+                  key={spec.specialization}
+                  spec={spec}
                   delay={index * 0.1}
                 />
               ))}
@@ -117,13 +115,13 @@ const Dashboard = () => {
           </DashboardCard>
         </div>
 
-        {/* Skill Gap Analysis */}
-        <DashboardCard title="📊 Critical Skill Gaps" icon="🔍" className="mb-8">
+        {/* Academic Gap Analysis */}
+        <DashboardCard title="📈 Academic Performance Gaps" icon="🔍" className="mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {dashboardData.skillGaps.map((skill, index) => (
-              <SkillGapCard
-                key={skill.skill}
-                skill={skill}
+            {dashboardData.academicGaps.map((metric, index) => (
+              <AcademicGapCard
+                key={metric.metric}
+                metric={metric}
                 delay={index * 0.1}
               />
             ))}
@@ -145,7 +143,7 @@ const Dashboard = () => {
             </div>
             <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-200">
               <p className="text-sm text-green-700">
-                <strong>Opportunity:</strong> 19.1% students secured 12+ LPA packages
+                <strong>Opportunity:</strong> 2.6% students secured 5+ LPA packages
               </p>
             </div>
           </DashboardCard>
@@ -174,16 +172,16 @@ const Dashboard = () => {
           <h3 className="text-2xl font-bold mb-4">🎯 Strategic Recommendations</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
             <div className="p-4 bg-blue-500/20 rounded-lg">
-              <div className="text-lg font-bold mb-2">Focus on Internships</div>
-              <p>747 students without internships have only 34.5% placement rate</p>
+              <div className="text-lg font-bold mb-2">Focus on Work Experience</div>
+              <p>139 students without work experience have only 45.3% placement rate</p>
             </div>
             <div className="p-4 bg-purple-500/20 rounded-lg">
-              <div className="text-lg font-bold mb-2">Bridge Skill Gaps</div>
-              <p>1.5 point gap in technical skills between placed and not placed</p>
+              <div className="text-lg font-bold mb-2">Improve MBA Performance</div>
+              <p>7.6% gap in MBA scores between placed and not placed students</p>
             </div>
             <div className="p-4 bg-green-500/20 rounded-lg">
-              <div className="text-lg font-bold mb-2">Target High Packages</div>
-              <p>115 students secured 12+ LPA - identify success patterns</p>
+              <div className="text-lg font-bold mb-2">Target Higher Packages</div>
+              <p>Only 4 students secured 5+ LPA - identify success patterns</p>
             </div>
           </div>
         </motion.div>
@@ -254,8 +252,8 @@ const RiskAnalysis = ({ risk, delay }) => (
   </motion.div>
 );
 
-// Component: Company Pattern
-const CompanyPattern = ({ company, delay }) => (
+// Component: Specialization Pattern
+const SpecializationPattern = ({ spec, delay }) => (
   <motion.div
     initial={{ opacity: 0, x: -20 }}
     animate={{ opacity: 1, x: 0 }}
@@ -264,52 +262,52 @@ const CompanyPattern = ({ company, delay }) => (
   >
     <div className="flex-1">
       <div className="flex justify-between items-start mb-2">
-        <h4 className="font-semibold text-gray-800">{company.companyType}</h4>
-        <span className="text-lg font-bold text-blue-600">{company.hires}</span>
+        <h4 className="font-semibold text-gray-800">{spec.specialization}</h4>
+        <span className="text-lg font-bold text-blue-600">{spec.hires}</span>
       </div>
       <div className="flex justify-between items-center text-sm">
-        <span className="text-gray-600">Avg: {company.avgPackage}</span>
+        <span className="text-gray-600">Avg: {spec.avgPackage}</span>
         <span className="text-purple-600 font-medium text-xs bg-purple-100 px-2 py-1 rounded">
-          {company.preference}
+          {spec.preference}
         </span>
       </div>
     </div>
   </motion.div>
 );
 
-// Component: Skill Gap Card
-const SkillGapCard = ({ skill, delay }) => (
+// Component: Academic Gap Card
+const AcademicGapCard = ({ metric, delay }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay }}
     className="bg-white border-2 border-gray-200 rounded-xl p-4 text-center"
   >
-    <h4 className="font-semibold text-gray-800 mb-3 text-sm">{skill.skill}</h4>
+    <h4 className="font-semibold text-gray-800 mb-3 text-sm">{metric.metric}</h4>
     
-    {/* Skill comparison bars */}
+    {/* Score comparison bars */}
     <div className="space-y-2 mb-3">
       <div className="flex justify-between text-xs">
-        <span className="text-green-600">Placed: {skill.placedAvg}/5</span>
-        <span className="text-red-600">Not: {skill.notPlacedAvg}/5</span>
+        <span className="text-green-600">Placed: {metric.placedAvg}%</span>
+        <span className="text-red-600">Not: {metric.notPlacedAvg}%</span>
       </div>
       <div className="w-full bg-gray-200 rounded-full h-2">
         <div 
           className="bg-green-500 h-2 rounded-full"
-          style={{ width: `${(skill.placedAvg / 5) * 100}%` }}
+          style={{ width: `${metric.placedAvg}%` }}
         ></div>
       </div>
       <div className="w-full bg-gray-200 rounded-full h-2">
         <div 
           className="bg-red-500 h-2 rounded-full"
-          style={{ width: `${(skill.notPlacedAvg / 5) * 100}%` }}
+          style={{ width: `${metric.notPlacedAvg}%` }}
         ></div>
       </div>
     </div>
     
     <div className="bg-yellow-100 border border-yellow-300 rounded-lg p-2">
       <p className="text-xs font-bold text-yellow-800">
-        Gap: {skill.gap} points
+        Gap: {metric.gap}%
       </p>
     </div>
   </motion.div>

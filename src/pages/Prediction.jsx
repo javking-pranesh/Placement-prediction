@@ -1,21 +1,27 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { predictionService } from '../services/api';
 
 const Prediction = () => {
   const [formData, setFormData] = useState({
     name: '',
-    cgpa: '',
-    placementExamMarks: '',
-    collegeTier: '',
-    internshipExperience: '',
-    aptitudeScore: '',
-    communicationSkill: '',
-    technicalSkill: '',
-    projectsDone: ''
+    gender: '',
+    ssc_p: '',
+    ssc_b: '',
+    hsc_p: '',
+    hsc_b: '',
+    hsc_s: '',
+    degree_p: '',
+    degree_t: '',
+    workex: '',
+    etest_p: '',
+    specialisation: '',
+    mba_p: ''
   });
 
   const [prediction, setPrediction] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     setFormData({
@@ -27,56 +33,48 @@ const Prediction = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setError('');
     
-    // Simulate API call delay
-    setTimeout(() => {
-      // Mock prediction logic
-      const score = (
-        (parseFloat(formData.cgpa) || 0) * 0.2 +
-        (parseFloat(formData.placementExamMarks) || 0) * 0.15 +
-        (4 - (parseInt(formData.collegeTier) || 3)) * 0.1 +
-        (formData.internshipExperience === 'yes' ? 1 : 0) * 0.15 +
-        (parseFloat(formData.aptitudeScore) || 0) * 0.15 +
-        (parseInt(formData.communicationSkill) || 0) * 0.1 +
-        (parseInt(formData.technicalSkill) || 0) * 0.1 +
-        (parseInt(formData.projectsDone) || 0) * 0.05
-      );
+    try {
+      // Remove name field as it's not used in prediction
+      const { name, ...predictionData } = formData;
       
-      const placed = score > 6.0;
-      const confidence = Math.min(score / 10, 0.95);
+      // Convert numeric fields to numbers
+      const processedData = {
+        ...predictionData,
+        ssc_p: parseFloat(predictionData.ssc_p),
+        hsc_p: parseFloat(predictionData.hsc_p),
+        degree_p: parseFloat(predictionData.degree_p),
+        etest_p: parseFloat(predictionData.etest_p),
+        mba_p: parseFloat(predictionData.mba_p)
+      };
       
-      let feedback = [];
-      if (!formData.cgpa || formData.cgpa < 7.5) feedback.push("Improve your CGPA to at least 8.0");
-      if (!formData.placementExamMarks || formData.placementExamMarks < 70) feedback.push("Focus on placement exam preparation");
-      if (formData.internshipExperience !== 'yes') feedback.push("Gain internship experience");
-      if (!formData.aptitudeScore || formData.aptitudeScore < 7) feedback.push("Work on aptitude skills");
-      if (!formData.communicationSkill || formData.communicationSkill < 3) feedback.push("Enhance communication skills");
-      if (!formData.technicalSkill || formData.technicalSkill < 3) feedback.push("Develop technical skills");
-      
-      if (feedback.length === 0) {
-        feedback = ["Maintain your current performance levels"];
-      }
-
-      setPrediction({
-        placed,
-        confidence: confidence.toFixed(2),
-        feedback: feedback.join(". ") + "."
-      });
+      // Use real API call
+      const result = await predictionService.getPrediction(processedData);
+      setPrediction(result);
+    } catch (err) {
+      setError('Failed to get prediction. Please try again.');
+      console.error('Prediction error:', err);
+    } finally {
       setLoading(false);
-    }, 1500);
+    }
   };
 
   const isFormValid = () => {
     return (
       formData.name &&
-      formData.cgpa &&
-      formData.placementExamMarks &&
-      formData.collegeTier &&
-      formData.internshipExperience &&
-      formData.aptitudeScore &&
-      formData.communicationSkill &&
-      formData.technicalSkill &&
-      formData.projectsDone !== ''
+      formData.gender &&
+      formData.ssc_p &&
+      formData.ssc_b &&
+      formData.hsc_p &&
+      formData.hsc_b &&
+      formData.hsc_s &&
+      formData.degree_p &&
+      formData.degree_t &&
+      formData.workex &&
+      formData.etest_p &&
+      formData.specialisation &&
+      formData.mba_p
     );
   };
 
@@ -93,7 +91,7 @@ const Prediction = () => {
             Placement Prediction
           </h1>
           <p className="text-lg text-gray-600">
-            Fill in your details to get your placement probability prediction
+            Fill in your academic details to get your placement probability prediction
           </p>
         </div>
 
@@ -106,8 +104,14 @@ const Prediction = () => {
             className="bg-white rounded-xl shadow-lg p-6"
           >
             <h2 className="text-2xl font-semibold text-gray-800 mb-6">
-              Student Information
+              Academic Information
             </h2>
+            
+            {error && (
+              <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+                <p className="text-red-700">{error}</p>
+              </div>
+            )}
             
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name */}
@@ -127,159 +131,238 @@ const Prediction = () => {
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
-                {/* CGPA */}
+                {/* Gender */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    CGPA (0-10) *
-                  </label>
-                  <input
-                    type="number"
-                    name="cgpa"
-                    min="0"
-                    max="10"
-                    step="0.1"
-                    value={formData.cgpa}
-                    onChange={handleChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                    placeholder="8.5"
-                    required
-                  />
-                </div>
-
-                {/* Placement Exam Marks */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Placement Exam Marks *
-                  </label>
-                  <input
-                    type="number"
-                    name="placementExamMarks"
-                    min="0"
-                    max="100"
-                    value={formData.placementExamMarks}
-                    onChange={handleChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                    placeholder="85"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-4">
-                {/* College Tier */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    College Tier *
+                    Gender *
                   </label>
                   <select
-                    name="collegeTier"
-                    value={formData.collegeTier}
+                    name="gender"
+                    value={formData.gender}
                     onChange={handleChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                     required
                   >
-                    <option value="">Select Tier</option>
-                    <option value="1">Tier 1 (IITs, NITs, Top Private)</option>
-                    <option value="2">Tier 2 (State Universities)</option>
-                    <option value="3">Tier 3 (Other Colleges)</option>
+                    <option value="">Select Gender</option>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
                   </select>
                 </div>
 
-                {/* Internship Experience */}
+                {/* Work Experience */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Internship Experience *
+                    Work Experience *
                   </label>
                   <select
-                    name="internshipExperience"
-                    value={formData.internshipExperience}
+                    name="workex"
+                    value={formData.workex}
                     onChange={handleChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                     required
                   >
                     <option value="">Select Option</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
                   </select>
                 </div>
               </div>
 
-              {/* Aptitude Score */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Aptitude Score (0-10) *
-                </label>
-                <input
-                  type="number"
-                  name="aptitudeScore"
-                  min="0"
-                  max="10"
-                  value={formData.aptitudeScore}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                  placeholder="8"
-                  required
-                />
-                <p className="text-xs text-gray-500 mt-1">Rate your aptitude test performance</p>
+              <div className="grid md:grid-cols-2 gap-4">
+                {/* SSC Percentage */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    SSC Percentage *
+                  </label>
+                  <input
+                    type="number"
+                    name="ssc_p"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value={formData.ssc_p}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    placeholder="85.0"
+                    required
+                  />
+                </div>
+
+                {/* SSC Board */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    SSC Board *
+                  </label>
+                  <select
+                    name="ssc_b"
+                    value={formData.ssc_b}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    required
+                  >
+                    <option value="">Select Board</option>
+                    <option value="Central">Central</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
-                {/* Communication Skill */}
+                {/* HSC Percentage */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Communication Skill (1-5) *
+                    HSC Percentage *
                   </label>
                   <input
                     type="number"
-                    name="communicationSkill"
-                    min="1"
-                    max="5"
-                    value={formData.communicationSkill}
+                    name="hsc_p"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value={formData.hsc_p}
                     onChange={handleChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                    placeholder="4"
+                    placeholder="78.5"
                     required
                   />
-                  <p className="text-xs text-gray-500 mt-1">1=Poor, 5=Excellent</p>
                 </div>
 
-                {/* Technical Skill */}
+                {/* HSC Board */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Technical Skill (1-5) *
+                    HSC Board *
                   </label>
-                  <input
-                    type="number"
-                    name="technicalSkill"
-                    min="1"
-                    max="5"
-                    value={formData.technicalSkill}
+                  <select
+                    name="hsc_b"
+                    value={formData.hsc_b}
                     onChange={handleChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                    placeholder="4"
                     required
-                  />
-                  <p className="text-xs text-gray-500 mt-1">1=Poor, 5=Excellent</p>
+                  >
+                    <option value="">Select Board</option>
+                    <option value="Central">Central</option>
+                    <option value="Others">Others</option>
+                  </select>
                 </div>
               </div>
 
-              {/* Projects Done */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Projects Done (0-5) *
-                </label>
-                <input
-                  type="number"
-                  name="projectsDone"
-                  min="0"
-                  max="5"
-                  value={formData.projectsDone}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                  placeholder="3"
-                  required
-                />
-                <p className="text-xs text-gray-500 mt-1">Number of completed projects</p>
+              <div className="grid md:grid-cols-2 gap-4">
+                {/* HSC Stream */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    HSC Stream *
+                  </label>
+                  <select
+                    name="hsc_s"
+                    value={formData.hsc_s}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    required
+                  >
+                    <option value="">Select Stream</option>
+                    <option value="Science">Science</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Arts">Arts</option>
+                  </select>
+                </div>
+
+                {/* Degree Percentage */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Degree Percentage *
+                  </label>
+                  <input
+                    type="number"
+                    name="degree_p"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value={formData.degree_p}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    placeholder="72.3"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                {/* Degree Type */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Degree Type *
+                  </label>
+                  <select
+                    name="degree_t"
+                    value={formData.degree_t}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    required
+                  >
+                    <option value="">Select Degree Type</option>
+                    <option value="Comm&Mgmt">Commerce & Management</option>
+                    <option value="Sci&Tech">Science & Technology</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+                {/* E-Test Percentage */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Employability Test % *
+                  </label>
+                  <input
+                    type="number"
+                    name="etest_p"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value={formData.etest_p}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    placeholder="68.5"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                {/* Specialization */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    MBA Specialization *
+                  </label>
+                  <select
+                    name="specialisation"
+                    value={formData.specialisation}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    required
+                  >
+                    <option value="">Select Specialization</option>
+                    <option value="Mkt&Fin">Marketing & Finance</option>
+                    <option value="Mkt&HR">Marketing & HR</option>
+                  </select>
+                </div>
+
+                {/* MBA Percentage */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    MBA Percentage *
+                  </label>
+                  <input
+                    type="number"
+                    name="mba_p"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value={formData.mba_p}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    placeholder="65.8"
+                    required
+                  />
+                </div>
               </div>
 
               <button
@@ -330,14 +413,14 @@ const Prediction = () => {
                     prediction.placed ? 'text-green-700' : 'text-yellow-700'
                   }`}>
                     {prediction.placed 
-                      ? 'Congratulations! You are likely to be placed.' 
-                      : 'Work on your skills to improve employability.'}
+                      ? 'High Placement Probability!' 
+                      : 'Need to Improve Some Areas'}
                   </h3>
                   <div className="bg-white rounded-lg p-4 mb-4">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-gray-600">Confidence Score:</span>
                       <span className="font-semibold text-blue-600">
-                        {(prediction.confidence * 100).toFixed(1)}%
+                        {prediction.confidence}%
                       </span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
@@ -345,10 +428,19 @@ const Prediction = () => {
                         className={`h-2 rounded-full ${
                           prediction.placed ? 'bg-green-500' : 'bg-yellow-500'
                         }`}
-                        style={{ width: `${prediction.confidence * 100}%` }}
+                        style={{ width: `${prediction.confidence}%` }}
                       ></div>
                     </div>
                   </div>
+                  {prediction.placed && prediction.estimated_salary > 0 && (
+                    <div className="bg-blue-50 rounded-lg p-4 mb-4 border border-blue-200">
+                      <h4 className="font-semibold text-blue-800 mb-2">Estimated Package</h4>
+                      <p className="text-2xl font-bold text-blue-600">
+                        ₹{prediction.estimated_salary.toLocaleString()}
+                      </p>
+                      <p className="text-sm text-blue-600">Based on academic performance</p>
+                    </div>
+                  )}
                   <div className="bg-white rounded-lg p-4 text-left">
                     <h4 className="font-semibold text-gray-800 mb-2">Recommendations:</h4>
                     <p className="text-gray-600">{prediction.feedback}</p>
@@ -359,7 +451,7 @@ const Prediction = () => {
               <div className="text-center py-12 text-gray-500">
                 <div className="text-6xl mb-4">🔮</div>
                 <p className="text-lg mb-2">Fill out the form to get your prediction</p>
-                <p className="text-sm">We'll analyze your profile and provide personalized recommendations</p>
+                <p className="text-sm">We'll analyze your academic profile and provide personalized recommendations</p>
               </div>
             )}
           </motion.div>
